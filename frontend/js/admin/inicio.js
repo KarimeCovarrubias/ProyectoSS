@@ -70,10 +70,7 @@ function mostrarActividad(registros) {
 
 async function cargarResumen() {
     const alerta = document.getElementById('alerta-error');
-    const boton = document.getElementById('btn-actualizar');
     alerta.hidden = true;
-    boton.disabled = true;
-    boton.textContent = 'Actualizando…';
     try {
         const datos = await api('/api/admin/resumen');
         poner('stat-usuarios', datos.usuarios);
@@ -84,9 +81,6 @@ async function cargarResumen() {
     } catch (e) {
         alerta.textContent = e.message;
         alerta.hidden = false;
-    } finally {
-        boton.disabled = false;
-        boton.textContent = 'Actualizar datos';
     }
 }
 
@@ -95,6 +89,5 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!usuario) return;
     poner('admin-nombre', usuario.nombre + ' · ');
     poner('nombre-bienvenida', usuario.nombre);
-    document.getElementById('btn-actualizar').addEventListener('click', cargarResumen);
     cargarResumen();
 });

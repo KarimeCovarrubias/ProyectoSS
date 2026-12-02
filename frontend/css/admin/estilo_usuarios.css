@@ -1,6 +1,6 @@
 :root {
-    --tecnm-azul: #1B396A;
-    --tecnm-azul-oscuro: #122647;
+    --tecnm-azul: #1b365d;
+    --tecnm-azul-oscuro: #032a61;
     --tecnm-azul-claro: #2B5496;
     --tecnm-dorado: #D4AF37;
     --fondo-pagina: #F4F6F9;
@@ -13,71 +13,43 @@
     --radio: 8px;
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
-    background-color: var(--fondo-pagina);
-    color: var(--texto-principal);
-    line-height: 1.5;
-}
-
-/* --------------------------------------------------------------------------
-   Barra Superior y Sidebar
-   -------------------------------------------------------------------------- */
+/* ===== Estilo unificado con Datos Personales (topbar, menú, botones) ===== */
 .topbar {
     background-color: var(--tecnm-azul);
     color: #FFFFFF;
-    height: 64px;
-    padding: 0 24px;
+    height: 65px;
+    padding: 0 25px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    border-bottom: 3px solid var(--tecnm-dorado);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
-.topbar-left {
+.topbar-left, .topbar-right {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 15px;
 }
 
 .logo-header {
-    height: 40px;
+    height: 45px;
     width: auto;
     background-color: #FFFFFF;
-    padding: 3px 6px;
     border-radius: 4px;
+    padding: 2px;
 }
 
 .titulo-sistema {
-    font-size: 1.05rem;
-    font-weight: 600;
-}
-
-.topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    font-size: 0.875rem;
+    font-size: 18px;
+    font-weight: bold;
 }
 
 .rol-header {
-    color: #E2E8F0;
-    font-weight: 500;
-}
-
-#admin-nombre {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
     color: #FFFFFF;
-    font-weight: 700;
+    font-weight: normal;
 }
 
 .btn-salir {
@@ -97,61 +69,124 @@ body {
     border-color: #DC2626;
 }
 
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--fondo-pagina);
+    color: var(--texto-principal);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+}
+
 .layout {
     display: flex;
-    min-height: calc(100vh - 64px);
+    flex: 1;
 }
 
 .sidebar {
-    width: 250px;
-    background-color: var(--fondo-tarjeta);
-    border-right: 1px solid var(--borde-suave);
-    padding: 20px 12px;
+    width: 220px;
+    background-color: #FFFFFF;
+    border-right: 1px solid #dcdcdc;
+    padding-top: 15px;
     flex-shrink: 0;
 }
 
 .menu {
     display: flex;
     flex-direction: column;
-    gap: 6px;
 }
 
 .menu-item {
     display: block;
-    padding: 11px 16px;
-    color: var(--texto-principal);
     text-decoration: none;
-    border-radius: 6px;
-    font-weight: 500;
-    font-size: 0.95rem;
-    transition: all 0.2s;
+    color: #222222;
+    padding: 15px 25px;
+    font-size: 16px;
+    border-bottom: 1px solid #f0f0f0;
+    border-radius: 0;
+    font-weight: normal;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .menu-item:hover {
-    background-color: #EEF2F6;
+    background-color: #f4f6f9;
     color: var(--tecnm-azul);
 }
 
 .menu-item.active {
-    background-color: var(--tecnm-azul);
-    color: #FFFFFF;
-    font-weight: 600;
+    background-color: #e2e6ec;
+    color: var(--tecnm-azul);
+    font-weight: bold;
+    border-left: 4px solid var(--tecnm-azul);
 }
 
 .main-content {
     flex: 1;
-    padding: 28px 32px;
+    padding: 35px 45px;
     max-width: 1280px;
     margin: 0 auto;
     width: 100%;
 }
 
 .page-title {
-    font-size: 1.55rem;
+    font-size: 28px;
     color: var(--tecnm-azul);
-    margin-bottom: 20px;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+/* Botón primario igual al de Datos Personales */
+.btn-agregar {
+    background-color: var(--tecnm-azul);
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 8px;
+    transition: background-color 0.2s;
+}
+
+.btn-agregar:hover:not(:disabled) {
+    background-color: #032a61;
+}
+
+.btn-agregar:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+
+
+
+
+
+
+
+#admin-nombre {
+    color: #FFFFFF;
     font-weight: 700;
 }
+
+
+
+
+
+
+
+
+
+
 
 .card-panel {
     background-color: var(--fondo-tarjeta);
@@ -257,27 +292,8 @@ body {
 /* --------------------------------------------------------------------------
    Botones
    -------------------------------------------------------------------------- */
-.btn-agregar {
-    background-color: var(--tecnm-azul);
-    color: #FFFFFF;
-    border: none;
-    padding: 11px 22px;
-    border-radius: 6px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 8px;
-    transition: background-color 0.2s;
-}
 
-.btn-agregar:hover:not(:disabled) {
-    background-color: var(--tecnm-azul-oscuro);
-}
 
-.btn-agregar:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-}
 
 .btn-secundario {
     background-color: #F1F5F9;
@@ -486,6 +502,32 @@ body {
 /* --------------------------------------------------------------------------
    Responsividad
    -------------------------------------------------------------------------- */
+/* ===== Sidebar y topbar idénticos a estilo_datosP.css (alumno) ===== */
+.topbar { height: 65px; line-height: normal; }
+
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;   /* el contenido ancho no debe encoger el menú */
+    padding: 15px 0 0 0;
+}
+
+.menu { gap: 0; }
+
+.menu-item {
+    display: block;
+    line-height: normal;   /* datosP no define line-height; el body de admin usa 1.5 */
+    font-size: 16px;
+    padding: 15px 25px;
+    border-radius: 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-weight: normal;
+}
+
+.menu-item.active {
+    font-weight: bold;
+    border-left: 4px solid var(--tecnm-azul);
+}
+
 @media (max-width: 768px) {
     .topbar {
         height: auto;

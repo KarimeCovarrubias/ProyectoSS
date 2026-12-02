@@ -140,7 +140,7 @@ async function guardarPeriodo(p, inicio, fin) {
                 fecha_fin: fin.value || sumarDias(inicio.value, 6)
             })
         });
-        aviso(mensaje, `${p.titulo}: ${r.mensaje} (aplica a todos los alumnos)`, 'ok');
+        aviso(mensaje, `${p.titulo}: ${r.mensaje}`, 'ok');
         cargarPlantillas();
     } catch (e) {
         aviso(mensaje, e.message, 'error');
